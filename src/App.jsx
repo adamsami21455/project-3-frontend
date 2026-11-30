@@ -16,15 +16,19 @@ import GameDetails from "./pages/games/GameDetails";
 function App() {
   return (
     <div>
-      <Navbar/>
+      <Navbar />
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+
+        <Route path="/games" element={<ProtectedRoute><AllGames /></ProtectedRoute>} />
+        <Route path="/games/community" element={<ProtectedRoute><CommunityGames /></ProtectedRoute>} />
+        <Route path="/games/new" element={<ProtectedRoute><CreateGame /></ProtectedRoute>} />
+        <Route path="/games/:gameId" element={<ProtectedRoute><GameDetails /></ProtectedRoute>} />
+        <Route path="/games/:gameId/edit" element={<ProtectedRoute><EditGame /></ProtectedRoute>} />
         
-        <Route path="/games" element={<ProtectedRoute><AllGames /></ProtectedRoute>}/>
-        <Route path="/games/community" element={<ProtectedRoute><CommunityGames /></ProtectedRoute>}/>
       </Routes>
     </div>
   );
