@@ -84,4 +84,4 @@ function AllGames() {
     )
 }
 
-export default AllGames
+export default AllGames //
