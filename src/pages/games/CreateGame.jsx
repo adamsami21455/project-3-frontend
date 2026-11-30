@@ -8,7 +8,7 @@ function CreateGame() {
         title: '',
         platform: 'PC',
         genre: '',
-        status: 'Playing',
+        status: 'playing',
         personalRating: '',
         coverImage: '',
         notes: ''
@@ -30,7 +30,7 @@ function CreateGame() {
                 personalRating: formData.personalRating === ""
                     ? undefined : Number(formData.personalRating)
             })
-            navigate('/games')
+            navigate('' / games)
         } catch (err) {
             console.log(err)
         }
@@ -60,7 +60,7 @@ function CreateGame() {
                     onChange={handleChange}
                 >
                     <option value="PC">PC</option>
-                    <option value="PlayStation">PlayStation</option>
+                    <option value="Playstation">PlayStation</option>
                     <option value="Xbox">Xbox</option>
                     <option value="Switch">Switch</option>
                     <option value="Mobile">Mobile</option>
@@ -89,28 +89,28 @@ function CreateGame() {
                 </select>
 
                 <label>Personal Rating</label>
-                <input
-                    type="number"
-                    name="personalRating"
-                    min="1"
-                    max="5"
-                    value={formData.personalRating}
-                    onChange={handleChange}
+                <input 
+                type= "number"
+                name="personalRating"
+                min="1"
+                max="5"
+                value={formData.personalRating}
+                onChange={handleChange}
                 />
 
                 <label>Cover Image URL</label>
-                <input
-                    type="url"
-                    name="coverImage"
-                    value={formData.coverImage}
-                    onChange={handleChange}
+                <input 
+                type = "url"
+                name = "coverImage"
+                value = {formData.coverImage}
+                onChange ={handleChange}
                 />
 
                 <label>Notes</label>
-                <textarea
-                    name="notes"
-                    value={formData.notes}
-                    onChange={handleChange}
+                <textarea 
+                name="notes"
+                value={formData.notes}
+                onChange={handleChange}
                 />
 
                 <button type="submit">Add Game</button>
