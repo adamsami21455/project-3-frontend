@@ -24,6 +24,7 @@ function App() {
         <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
         
         <Route path="/games" element={<ProtectedRoute><AllGames /></ProtectedRoute>}/>
+        <Route path="/games/community" element={<ProtectedRoute><CommunityGames /></ProtectedRoute>}/>
       </Routes>
     </div>
   );
