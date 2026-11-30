@@ -1,7 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { createGame } from "../../services/gameService"
-import { getOneReview } from "../../../../backend/controllers/review.controller"
 function CreateGame() {
     const navigate = useNavigate()
     const [formData, setFormData] = useState({
