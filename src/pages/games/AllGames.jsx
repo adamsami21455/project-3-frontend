@@ -1,9 +1,0 @@
-function AllGames() {
-  return (
-    <div>
-      
-    </div>
-  )
-}
-
-export default AllGames
