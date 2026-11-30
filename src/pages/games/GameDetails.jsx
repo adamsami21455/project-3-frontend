@@ -1,66 +1,21 @@
-import { useState, useEffect, useContext } from "react"
+import { useState, useEffect } from "react"
 import { useParams, Link, useNavigate } from "react-router"
-
-import {getOneGame,  deleteOneGame} from "../../services/gameService"
-
-import {createReview,deleteOneReview} from "../../services/reviewService"
-
-import { AuthContext } from "../../context/AuthContext"
-
+import { getOneGame, deleteOneGame } from "../../services/gameService"
+import { createReview, deleteOneReview } from "../../services/reviewService"
+import { useAuth } from "../../context/AuthContext"
 
 function GameDetails() {
 
     const [game, setGame] = useState(null)
     const [reviews, setReviews] = useState([])
-    const [error, setError] = useState("")
-
     const [formData, setFormData] = useState({
         rating: 5,
-        body: ""
+        body: ''
     })
 
-    const { gameId } = useParams()
-    const { user } = useContext(AuthContext)
     const navigate = useNavigate()
-
-
-    async function loadGame() {
-        try {
-            setError("")
-            const response = await getOneGame(gameId)
-
-            setGame(response.game)
-            setReviews(response.reviews)
-
-        } catch (err) {
-            console.log(err)
-            setError("Failed to load game")
-        }
-    }
-
-
-    useEffect(() => {
-        loadGame()
-    }, [gameId])
-
-
-    async function handleDeleteGame() {
-
-        if (!window.confirm("Are you sure you want to delete this game?")) {
-            return
-        }
-
-        try {
-            await deleteOneGame(gameId)
-
-            navigate('/games')
-
-        } catch (err) {
-            console.log(err)
-            setError(err.response?.data?.message || "Failed to delete game")
-        }
-    }
-
+    const { user } = useAuth()
+    const { gameId } = useParams()
 
     function handleChange(event) {
         setFormData({
@@ -69,126 +24,81 @@ function GameDetails() {
         })
     }
 
+    async function loadGame() {
+        const response = await getOneGame(gameId)
+        setGame(response.game)
+        setReviews(response.reviews)
+    }
 
-    async function handleCreateReview(event) {
+    async function handleDeleteGame() {
+        await deleteOneGame(gameId)
+        navigate('/games')
+    }
+
+    async function handleSubmit(event) {
         event.preventDefault()
 
-        try {
-            await createReview(gameId, {
-                rating: Number(formData.rating),
-                body: formData.body
-            })
+        await createReview(gameId, formData)
 
-            setFormData({
-                rating: 5,
-                body: ""
-            })
+        loadGame()
 
-            await loadGame()
-
-        } catch (err) {
-            console.log(err)
-            setError(err.response?.data?.message || "Failed to create review")
-        }
+        setFormData({
+            rating: 5,
+            body: ''
+        })
     }
-
 
     async function handleDeleteReview(reviewId) {
-
-        if (!window.confirm("Are you sure you want to delete this review?")) {
-            return
-        }
-
-        try {
-            await deleteOneReview(reviewId)
-
-            await loadGame()
-
-        } catch (err) {
-            console.log(err)
-            setError(err.response?.data?.message || "Failed to delete review")
-        }
+        await deleteOneReview(reviewId)
+        loadGame()
     }
 
+    useEffect(() => {
+        loadGame()
+    }, [gameId])
 
     return (
         <div>
             <h1>Game Details</h1>
 
-            {error && <p>{error}</p>}
-
             {game ?
                 <>
                     <h2>{game.title}</h2>
 
-                    {game.coverImage &&
+                    {game.coverImage ?
                         <img
                             src={game.coverImage}
                             alt={game.title}
                             width="300"
                         />
-                    }
+                        : null}
 
-                    <p>Platform: {game.platform}</p>
-                    <p>Genre: {game.genre}</p>
-                    <p>Status: {game.status}</p>
-                    <p>Personal Rating: {game.personalRating || "Not rated"}</p>
-                    <p>Notes: {game.notes}</p>
-                    <p>Added by: {game.owner?.username}</p>
+                    <p><b>Platform:</b> {game.platform}</p>
+                    <p><b>Genre:</b> {game.genre}</p>
+                    <p><b>Status:</b> {game.status}</p>
+                    <p><b>Rating:</b> {game.personalRating}</p>
+                    <p><b>Notes:</b> {game.notes}</p>
+                    <p>By: {game.owner.username}</p>
 
-
-                    {user && user._id === game.owner?._id &&
+                    {user._id === game.owner._id ?
                         <>
-                            <Link to={`/games/${gameId}/edit`}>
-                                Edit Game
-                            </Link>
-
                             <button onClick={handleDeleteGame}>
                                 Delete Game
                             </button>
-                        </>
-                    }
 
-                    <hr />
+                            <Link to={`/games/${gameId}/edit`}>
+                                Edit Game
+                            </Link>
+                        </>
+                        : null}
 
                     <h2>Reviews</h2>
 
-                    {reviews.length === 0 &&
-                        <p>No reviews yet</p>
-                    }
+                    <form onSubmit={handleSubmit}>
 
-                    {reviews.map((oneReview) =>
-                        <div key={oneReview._id}>
-
-                            <h3>{oneReview.author?.username}</h3>
-
-                            <p>Rating: {oneReview.rating}/5</p>
-                            <p>{oneReview.body}</p>
-
-                            {user && user._id === oneReview.author?._id &&
-                                <>
-                                    <Link to={`/games/${gameId}/reviews/${oneReview._id}/edit`}>
-                                        Edit Review
-                                    </Link>
-
-                                    <button onClick={() => handleDeleteReview(oneReview._id)}>
-                                        Delete Review
-                                    </button>
-                                </>
-                            }
-
-                        </div>
-                    )}
-
-                    <hr />
-
-                    <h2>Write a Review</h2>
-
-                    <form onSubmit={handleCreateReview}>
-
-                        <label>Rating</label>
-
+                        <label htmlFor="rating">Rating:</label>
                         <select
+                            id="rating"
                             name="rating"
                             value={formData.rating}
                             onChange={handleChange}
@@ -200,27 +110,45 @@ function GameDetails() {
                             <option value="5">5</option>
                         </select>
 
-                        <label>Review</label>
-
+                        <label htmlFor="body">Review:</label>
                         <textarea
+                            id="body"
                             name="body"
                             value={formData.body}
                             onChange={handleChange}
                             required
                         />
 
-                        <button type="submit">
-                            Submit Review
-                        </button>
+                        <button>Create Review</button>
 
                     </form>
 
-                    <Link to="/games">Back to Library</Link>
+                    {reviews.map((oneReview) =>
+                        <div key={oneReview._id}>
+
+                            <p>{oneReview.body}</p>
+                            <p>Rating: {oneReview.rating}/5</p>
+                            <p>By: {oneReview.author.username}</p>
+
+                            {user._id === oneReview.author._id ?
+                                <>
+                                    <button onClick={() => handleDeleteReview(oneReview._id)}>
+                                        Delete Review
+                                    </button>
+
+                                    <Link to={`/games/${gameId}/reviews/${oneReview._id}/edit`}>
+                                        Edit Review
+                                    </Link>
+                                </>
+                                : null}
+
+                        </div>
+                    )}
+
+                    <Link to="/games">Back to My Games</Link>
 
                 </>
-                :
-                !error && <p>Loading game...</p>
-            }
+                : null}
 
         </div>
     )
