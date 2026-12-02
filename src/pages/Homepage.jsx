@@ -19,12 +19,7 @@ function Homepage() {
             <Link to='/games' className='hero-button primary'>My Games</Link>
             <Link to='/games/community' className='hero-button secondary'>Community Games</Link>
           </div>
-        ) : (
-          <div className='hero-buttons'>
-            <Link to='/sign-up' className='hero-button primary'>Get Started</Link>
-            <Link to='/sign-in' className='hero-button secondary'>Sign In</Link>
-          </div>
-        )}
+        ) : null}
       </section>
 
       <h2 className='section-title'>What you can do</h2>
