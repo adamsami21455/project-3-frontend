@@ -157,7 +157,6 @@ http://localhost:5173
 | `/games/:gameId` | Game details and reviews | Authenticated |
 | `/games/:gameId/edit` | Edit a game | Owner |
 | `/games/:gameId/reviews/:reviewId/edit` | Edit a review | Review author |
-| `*` | Not-found page | Public |
 
 ## User Stories
 
@@ -179,6 +178,7 @@ http://localhost:5173
 
 ## Future Enhancements
 
+- Admin dashboard to manage all users, games and reviews
 - Stats dashboard (total games, % completed, favorite platform)
 - Search the RAWG video game database when adding a game to auto-fill the title and cover art
 - Hours-played tracking
@@ -195,6 +195,6 @@ http://localhost:5173
 ## Credits
 
 - Zaid
-- OMar
+- Omar
 - GA Material
 - JWT auth template
