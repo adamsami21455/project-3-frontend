@@ -11,6 +11,7 @@ import CommunityGames from "./pages/games/CommunityGames";
 import CreateGame from "./pages/games/CreateGame";
 import EditGame from "./pages/games/EditGame";
 import GameDetails from "./pages/games/GameDetails";
+import EditReview from "./pages/reviews/EditReview";
 
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
         <Route path="/games/new" element={<ProtectedRoute><CreateGame /></ProtectedRoute>} />
         <Route path="/games/:gameId" element={<ProtectedRoute><GameDetails /></ProtectedRoute>} />
         <Route path="/games/:gameId/edit" element={<ProtectedRoute><EditGame /></ProtectedRoute>} />
+        <Route path="/games/:gameId/reviews/:reviewId/edit" element={<ProtectedRoute><EditReview /></ProtectedRoute>} />
         
       </Routes>
     </div>
