@@ -7,6 +7,9 @@
     --text-muted: #8f98a0;
     --accent: #66c0f4;
     --accent-hover: #4fa3d8;
+    --green: #75b022;
+    --green-dark: #588a1b;
+    --green-text: #d2efa9;
 }
 
 .error{

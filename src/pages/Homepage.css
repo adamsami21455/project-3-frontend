@@ -1,7 +1,9 @@
 .homepage {
     max-width: 1100px;
     margin: 20px auto;
-    padding: 0 16px;
+    padding: 24px;
+    background-color: var(--bg);
+    border-radius: 4px;
     font-family: 'Motiva Sans', Arial, Helvetica, sans-serif;
 }
 
@@ -31,8 +33,101 @@
 
 .hero-text {
     max-width: 560px;
-    margin: 0 auto;
+    margin: 0 auto 32px;
     color: var(--text-muted);
     font-size: 17px;
     line-height: 1.6;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-button {
+    padding: 12px 28px;
+    border-radius: 2px;
+    font-size: 15px;
+    text-decoration: none;
+    transition: filter 0.2s, background-color 0.2s;
+}
+
+.hero-button.primary {
+    background: linear-gradient(90deg, var(--green) 5%, var(--green-dark) 95%);
+    color: var(--green-text);
+}
+
+.hero-button.primary:hover {
+    filter: brightness(1.15);
+    color: white;
+}
+
+.hero-button.secondary {
+    background-color: rgba(102, 192, 244, 0.2);
+    color: var(--accent);
+}
+
+.hero-button.secondary:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+.section-title {
+    margin: 32px 0 12px;
+    color: white;
+    font-size: 14px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.feature-card {
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg-dark) 100%);
+    color: var(--text);
+    border-radius: 4px;
+    padding: 24px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.feature-card h3 {
+    margin: 0 0 8px;
+    color: var(--accent);
+    font-size: 18px;
+}
+
+.feature-card p {
+    margin: 0;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    .homepage {
+        padding: 12px;
+    }
+
+    .hero {
+        padding: 50px 20px;
+    }
+
+    .hero-title {
+        font-size: 34px;
+        letter-spacing: 2px;
+    }
 }
