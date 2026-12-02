@@ -1,0 +1,146 @@
+.back-link{
+    display: inline-block;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.details{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.details-cover{
+    width: 250px;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.details .no-cover{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(var(--purple), var(--magenta));
+    color: white;
+}
+
+.details-info{
+    flex: 1;
+    min-width: 250px;
+}
+
+.details-info h1{
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+
+.details-owner{
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 0;
+}
+
+.details-info p{
+    margin: 8px 0;
+}
+
+.details-notes{
+    background-color: var(--bg);
+    border-left: 4px solid var(--orange);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.details-buttons{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.edit-button,
+.delete-button{
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.edit-button{
+    background-color: var(--purple);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+.edit-button:hover{
+    background-color: var(--magenta);
+    color: white;
+}
+
+.delete-button{
+    background-color: transparent;
+    color: var(--magenta);
+    border: 2px solid var(--magenta);
+}
+
+.delete-button:hover{
+    background-color: var(--magenta);
+    color: white;
+}
+
+.reviews{
+    margin-top: 40px;
+}
+
+.reviews h2{
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 5px;
+}
+
+.review-form{
+    max-width: none;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.no-reviews{
+    color: var(--text-muted);
+}
+
+.review-card{
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--coral);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.review-top{
+    display: flex;
+    justify-content: space-between;
+}
+
+.review-author{
+    font-weight: bold;
+    color: var(--heading);
+}
+
+.review-stars{
+    color: var(--orange);
+    letter-spacing: 2px;
+}
+
+.review-buttons{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}

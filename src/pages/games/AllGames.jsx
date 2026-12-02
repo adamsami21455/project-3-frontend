@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { getAllGames } from '../../services/gameService'
+import './AllGames.css'
 
 function AllGames() {
     const [games, setGames] = useState([])
@@ -26,12 +27,13 @@ function AllGames() {
     }
 
     return (
-        <main>
-            <h1>My Games</h1>
+        <main className='games-page'>
+            <div className='games-header'>
+                <h1>My Games</h1>
+                <Link to='/games/new' className='add-game-button'>Add a Game</Link>
+            </div>
 
-            <Link to='/games/new'>Add a Game</Link>
-
-            <div>
+            <div className='games-filters'>
                 <label htmlFor='status'>Status:</label>
                 <select
                     id='status'
@@ -63,18 +65,24 @@ function AllGames() {
             </div>
 
             {games.length === 0 ? (
-                <p>No games yet</p>
+                <p className='no-games'>No games yet</p>
             ) : (
-                <ul>
+                <ul className='games-grid'>
                     {games.map((game) => (
-                        <li key={game._id}>
-                            <Link to={`/games/${game._id}`}>
+                        <li key={game._id} className='game-card'>
+                            {game.coverImage ? (
+                                <img src={game.coverImage} alt={game.title} className='game-cover' />
+                            ) : (
+                                <div className='game-cover no-cover'>No Cover</div>
+                            )}
+
+                            <Link to={`/games/${game._id}`} className='game-title'>
                                 {game.title}
                             </Link>
 
+                            <p>Status: {game.status}</p>
                             <p>Platform: {game.platform || 'Not set'}</p>
                             <p>Genre: {game.genre || 'Not set'}</p>
-                            <p>Status: {game.status}</p>
                             <p>Rating: {game.personalRating ? `${game.personalRating}/5` : 'Not rated'}</p>
                         </li>
                     ))}
@@ -84,4 +92,4 @@ function AllGames() {
     )
 }
 
-export default AllGames //
+export default AllGames

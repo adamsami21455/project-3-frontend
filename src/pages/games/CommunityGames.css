@@ -1,0 +1,15 @@
+.games-subtitle{
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.game-owner{
+    font-style: italic;
+}
+
+.see-more{
+    display: inline-block;
+    margin-top: 8px;
+    font-size: 14px;
+    font-weight: bold;
+}

@@ -1,0 +1,95 @@
+.hero{
+    background: linear-gradient(135deg, var(--purple), var(--magenta), var(--coral), var(--orange));
+    padding: 80px 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.hero-title{
+    margin: 0 0 15px;
+    font-size: 50px;
+    color: white;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.hero-title span{
+    color: var(--warm-yellow);
+}
+
+.hero-text{
+    max-width: 550px;
+    margin: 0 auto 30px;
+    color: white;
+    font-size: 18px;
+}
+
+.hero-buttons{
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.hero-button{
+    padding: 10px 25px;
+    border: 2px solid white;
+    border-radius: 5px;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.hero-button.primary{
+    background-color: var(--deep-violet);
+    border-color: var(--deep-violet);
+}
+
+.hero-button:hover{
+    background-color: var(--warm-yellow);
+    border-color: var(--warm-yellow);
+    color: var(--deep-violet);
+}
+
+.section-title{
+    margin-top: 40px;
+    color: var(--title);
+    text-transform: uppercase;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 5px;
+}
+
+.features{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.feature-card{
+    flex: 1;
+    min-width: 220px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--magenta);
+    border-radius: 5px;
+    padding: 20px;
+}
+
+.feature-card:nth-child(2){
+    border-top-color: var(--coral);
+}
+
+.feature-card:nth-child(3){
+    border-top-color: var(--orange);
+}
+
+.feature-card h3{
+    margin-top: 0;
+    color: var(--heading);
+}
+
+.feature-card p{
+    margin: 0;
+    color: var(--text-muted);
+}
