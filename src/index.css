@@ -1,3 +1,14 @@
+:root {
+    --bg: #1b2838;
+    --bg-dark: #171a21;
+    --surface: #2a475e;
+    --border: #3d5a73;
+    --text: #c7d5e0;
+    --text-muted: #8f98a0;
+    --accent: #66c0f4;
+    --accent-hover: #4fa3d8;
+}
+
 .error{
     color: red
 }
