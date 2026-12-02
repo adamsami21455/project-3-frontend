@@ -4,7 +4,18 @@
 
 **GameLib** is a personal gaming library. After you sign up and sign in, you can build your collection by adding the games you own, each with a title, platform, genre and cover image.  
 
+### How it works
+
+1. **Sign up** for an account, then **sign in**.
+2. Click **Add a Game** and fill in the title, platform, genre, status, rating, cover image URL and notes.
+3. Open **My Games** to see your library as a grid of cards. Use the **Status** and **Platform** dropdowns to filter it.
+4. Click a game to open its details page. If it's yours, you can **edit** or **delete** it there.
+5. Open **Community Games** to browse every player's games, read their reviews and write your own.
+6. Switch between **light and dark mode** from the navbar at any time.
+
 ## Live Application
+
+- **Backend Repository:** [project-3-backend](https://github.com/adamsami21455/project-3-backend)
 
 ## Screenshots
 
@@ -35,7 +46,10 @@
 - Completion status and personal rating for each game
 - Filter your library by status and platform
 - Browse community libraries
-- Write and delete your own reviews
+- Write, edit and delete your own reviews
+- Edit and delete buttons only shown to the owner
+- Light and dark theme toggle, remembered between visits
+- Empty-state messages when there are no games or reviews
 - Error messages from the API shown in forms
 
 ## Project Structure
@@ -52,11 +66,24 @@ src/
 │   ├── auth/
 │   │   ├── SigninPage.jsx
 │   │   └── SignupPage.jsx
-│   ├── Dashboard.jsx
-│   └── Homepage.jsx
+│   ├── games/
+│   │   ├── AllGames.jsx
+│   │   ├── AllGames.css
+│   │   ├── CommunityGames.jsx
+│   │   ├── CommunityGames.css
+│   │   ├── CreateGame.jsx
+│   │   ├── EditGame.jsx
+│   │   ├── GameDetails.jsx
+│   │   └── GameDetails.css
+│   ├── reviews/
+│   │   └── EditReview.jsx
+│   ├── Homepage.jsx
+│   └── Homepage.css
 ├── services/
 │   ├── api.js
-│   └── authService.js
+│   ├── authService.js
+│   ├── gameService.js
+│   └── reviewService.js
 ├── App.css
 ├── App.jsx
 ├── index.css
@@ -67,8 +94,8 @@ src/
 |---|---|
 | `components` | Reusable UI pieces like the navbar and route guard |
 | `context` | `AuthContext` holds the signed-in user for the whole app |
-| `pages` | One component per route |
-| `services` | Axios instance and functions that call the backend API |
+| `pages` | One component per route, grouped into `auth`, `games` and `reviews` |
+| `services` | Axios instance (adds the JWT to every request) and the auth, game and review API calls |
 | `App.jsx` | Route definitions |
 | `main.jsx` | App entry point with the router and auth provider |
 
@@ -76,8 +103,46 @@ src/
 
 ### Prerequisites
 
+Install the following before running the project:
+
+- [Node.js](https://nodejs.org/)
+
+The backend API has to be running. Follow the setup steps in the [GameLib Backend API](https://github.com/adamsami21455/project-3-backend) repository first.
+
 ### Installation
 
+#### 1. Clone the repository
+
+```bash
+git clone https://github.com/adamsami21455/project-3-frontend.git
+cd project-3-frontend
+```
+
+#### 2. Install dependencies
+
+```bash
+npm install
+```
+
+#### 3. Create the environment file
+
+Create a `.env` file in the root directory:
+
+```
+VITE_BACK_END_SERVER_URL=http://localhost:3000
+```
+
+#### 4. Start the development server
+
+```bash
+npm run dev
+```
+
+Go to:
+
+```
+http://localhost:5173
+```
 
 ## Application Routes
 
@@ -86,11 +151,12 @@ src/
 | `/` | Home page | Public |
 | `/sign-up` | Sign up page | Public |
 | `/sign-in` | Sign in page | Public |
-| `/dashboard` | My library | Authenticated |
+| `/games` | My Games (your library) | Authenticated |
+| `/games/community` | Community Games | Authenticated |
 | `/games/new` | Add a game | Authenticated |
 | `/games/:gameId` | Game details and reviews | Authenticated |
 | `/games/:gameId/edit` | Edit a game | Owner |
-| `/community` | Browse community libraries | Authenticated |
+| `/games/:gameId/reviews/:reviewId/edit` | Edit a review | Review author |
 | `*` | Not-found page | Public |
 
 ## User Stories
@@ -118,17 +184,17 @@ src/
 - Hours-played tracking
 - Wishlist for games you want to buy
 - Sort your library by title, rating or date added
-- Light and dark theme toggle
 
 ## Team Members
 
 | Name | GitHub |
 |---|---|
-| Student Name | [GitHub profile](https://github.com/) |
-| Student Name | [GitHub profile](https://github.com/) |
+| Adam Alabbasi | [adamsami21455](https://github.com/adamsami21455) |
+| Hamad Abdulla | [hamad802n](https://github.com/hamad802n) |
 
 ## Credits
 
-- Authentication starter structure adapted from the course JWT auth template
-- [React documentation](https://react.dev/)
-- [React Router documentation](https://reactrouter.com/)
+- Zaid
+- OMar
+- GA Material
+- JWT auth template
