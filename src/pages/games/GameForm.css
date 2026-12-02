@@ -1,0 +1,43 @@
+nav ~ main.game-form-card{
+    max-width: 480px;
+    margin: 40px auto;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.game-form-card h1{
+    margin-top: 0;
+    text-align: center;
+}
+
+.game-form-card form{
+    max-width: none;
+    margin-bottom: 0;
+}
+
+.game-form-card label{
+    margin: 8px 0 0;
+}
+
+.game-form-card input,
+.game-form-card select,
+.game-form-card textarea{
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.game-form-card form button{
+    width: 100%;
+    margin: 15px 0 0;
+    padding: 10px;
+    font-weight: bold;
+}
+
+@media (max-width: 520px){
+    nav ~ main.game-form-card{
+        margin: 20px 16px;
+    }
+}

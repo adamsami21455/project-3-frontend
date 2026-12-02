@@ -21,25 +21,6 @@ function Homepage() {
           </div>
         ) : null}
       </section>
-
-      <h2 className='section-title'>What you can do</h2>
-
-      <section className='features'>
-        <div className='feature-card'>
-          <h3>Build Your Library</h3>
-          <p>Add every game you own with its platform, genre and cover art.</p>
-        </div>
-
-        <div className='feature-card'>
-          <h3>Track Your Progress</h3>
-          <p>Mark games as Playing, Completed or Dropped and give them a rating.</p>
-        </div>
-
-        <div className='feature-card'>
-          <h3>Review Games</h3>
-          <p>Leave reviews on games in the community and read what others think.</p>
-        </div>
-      </section>
     </div>
   )
 }

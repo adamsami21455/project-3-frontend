@@ -1,6 +1,8 @@
 import { useState } from "react"
 import { useNavigate } from "react-router"
 import { createGame } from "../../services/gameService"
+import "./GameForm.css"
+
 function CreateGame() {
     const navigate = useNavigate()
     const [error, setError] = useState('')
@@ -37,10 +39,8 @@ function CreateGame() {
 
     }
     return (
-
-
-        <div>
-            <h1>Add a game</h1>
+        <main className="game-form-card">
+            <h1>Add a Game</h1>
 
             <p className="error">{error}</p>
 
@@ -119,7 +119,7 @@ function CreateGame() {
 
 
             </form>
-        </div>
+        </main>
     )
 }
 

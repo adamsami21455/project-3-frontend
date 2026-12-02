@@ -1,16 +1,26 @@
+.homepage{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 150px);
+}
+
 .hero{
+    width: 100%;
     background: linear-gradient(135deg, var(--purple), var(--magenta), var(--coral), var(--orange));
-    padding: 80px 20px;
-    border-radius: 10px;
+    padding: 120px 40px;
+    border-radius: 16px;
     text-align: center;
+    box-shadow: 0 15px 40px #d62f7f40;
+    box-sizing: border-box;
 }
 
 .hero-title{
-    margin: 0 0 15px;
-    font-size: 50px;
+    margin: 0 0 20px;
+    font-size: 80px;
     color: white;
     text-transform: uppercase;
-    letter-spacing: 3px;
+    letter-spacing: 6px;
 }
 
 .hero-title span{
@@ -18,20 +28,22 @@
 }
 
 .hero-text{
-    max-width: 550px;
-    margin: 0 auto 30px;
+    max-width: 600px;
+    margin: 0 auto;
     color: white;
-    font-size: 18px;
+    font-size: 20px;
+    line-height: 1.6;
 }
 
 .hero-buttons{
     display: flex;
     justify-content: center;
     gap: 15px;
+    margin-top: 35px;
 }
 
 .hero-button{
-    padding: 10px 25px;
+    padding: 12px 28px;
     border: 2px solid white;
     border-radius: 5px;
     color: white;
@@ -52,44 +64,17 @@
     color: var(--deep-violet);
 }
 
-.section-title{
-    margin-top: 40px;
-    color: var(--title);
-    text-transform: uppercase;
-    border-bottom: 2px solid var(--border);
-    padding-bottom: 5px;
-}
+@media (max-width: 600px){
+    .hero{
+        padding: 70px 20px;
+    }
 
-.features{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
-}
+    .hero-title{
+        font-size: 48px;
+        letter-spacing: 3px;
+    }
 
-.feature-card{
-    flex: 1;
-    min-width: 220px;
-    background-color: var(--surface);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--magenta);
-    border-radius: 5px;
-    padding: 20px;
-}
-
-.feature-card:nth-child(2){
-    border-top-color: var(--coral);
-}
-
-.feature-card:nth-child(3){
-    border-top-color: var(--orange);
-}
-
-.feature-card h3{
-    margin-top: 0;
-    color: var(--heading);
-}
-
-.feature-card p{
-    margin: 0;
-    color: var(--text-muted);
+    .hero-text{
+        font-size: 17px;
+    }
 }
