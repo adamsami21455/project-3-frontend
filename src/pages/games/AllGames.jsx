@@ -28,11 +28,12 @@ function AllGames() {
 
     return (
         <main className='games-page'>
-            <h1>My Games</h1>
+            <div className='games-header'>
+                <h1>My Games <span className='games-count'>({games.length})</span></h1>
+                <Link to='/games/new' className='add-game-button'>+ Add a Game</Link>
+            </div>
 
-            <Link to='/games/new'>Add a Game</Link>
-
-            <div>
+            <div className='games-filters'>
                 <label htmlFor='status'>Status:</label>
                 <select
                     id='status'
@@ -64,19 +65,28 @@ function AllGames() {
             </div>
 
             {games.length === 0 ? (
-                <p>No games yet</p>
+                <p className='no-games'>No games yet</p>
             ) : (
-                <ul>
+                <ul className='games-grid'>
                     {games.map((game) => (
-                        <li key={game._id}>
-                            <Link to={`/games/${game._id}`}>
-                                {game.title}
-                            </Link>
+                        <li key={game._id} className='game-card'>
+                            <Link to={`/games/${game._id}`} className='game-card-link'>
+                                {game.coverImage ? (
+                                    <img src={game.coverImage} alt={game.title} className='game-cover' />
+                                ) : (
+                                    <div className='game-cover no-cover'>{game.title}</div>
+                                )}
 
-                            <p>Platform: {game.platform || 'Not set'}</p>
-                            <p>Genre: {game.genre || 'Not set'}</p>
-                            <p>Status: {game.status}</p>
-                            <p>Rating: {game.personalRating ? `${game.personalRating}/5` : 'Not rated'}</p>
+                                <div className='game-info'>
+                                    <h3 className='game-title'>{game.title}</h3>
+
+                                    <span className={`game-status status-${game.status}`}>{game.status}</span>
+
+                                    <p>Platform: {game.platform || 'Not set'}</p>
+                                    <p>Genre: {game.genre || 'Not set'}</p>
+                                    <p>Rating: {game.personalRating ? `${game.personalRating}/5` : 'Not rated'}</p>
+                                </div>
+                            </Link>
                         </li>
                     ))}
                 </ul>
@@ -85,4 +95,4 @@ function AllGames() {
     )
 }
 
-export default AllGames //
+export default AllGames
