@@ -1,8 +1,8 @@
-# GameVault Frontend
+# GameLib Frontend
 
 ## Overview
 
-**GameVault** is a personal gaming library. After you sign up and sign in, you can build your collection by adding the games you own, each with a title, platform, genre and cover image.  
+**GameLib** is a personal gaming library. After you sign up and sign in, you can build your collection by adding the games you own, each with a title, platform, genre and cover image.  
 
 ## Live Application
 

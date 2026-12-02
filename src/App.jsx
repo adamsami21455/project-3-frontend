@@ -3,7 +3,6 @@ import Navbar from "./components/Navbar";
 import SignupPage from "./pages/auth/SignupPage";
 import Homepage from "./pages/Homepage";
 import SignInPage from "./pages/auth/SigninPage";
-import Dashboard from "./pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 
 import AllGames from "./pages/games/AllGames"
@@ -22,7 +21,6 @@ function App() {
         <Route path="/" element={<Homepage />} />
         <Route path="/sign-up" element={<SignupPage />} />
         <Route path="/sign-in" element={<SignInPage />} />
-        <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
 
         <Route path="/games" element={<ProtectedRoute><AllGames /></ProtectedRoute>} />
         <Route path="/games/community" element={<ProtectedRoute><CommunityGames /></ProtectedRoute>} />

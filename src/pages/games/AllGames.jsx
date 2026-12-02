@@ -29,8 +29,8 @@ function AllGames() {
     return (
         <main className='games-page'>
             <div className='games-header'>
-                <h1>My Games <span className='games-count'>({games.length})</span></h1>
-                <Link to='/games/new' className='add-game-button'>+ Add a Game</Link>
+                <h1>My Games</h1>
+                <Link to='/games/new' className='add-game-button'>Add a Game</Link>
             </div>
 
             <div className='games-filters'>
@@ -70,23 +70,20 @@ function AllGames() {
                 <ul className='games-grid'>
                     {games.map((game) => (
                         <li key={game._id} className='game-card'>
-                            <Link to={`/games/${game._id}`} className='game-card-link'>
-                                {game.coverImage ? (
-                                    <img src={game.coverImage} alt={game.title} className='game-cover' />
-                                ) : (
-                                    <div className='game-cover no-cover'>{game.title}</div>
-                                )}
+                            {game.coverImage ? (
+                                <img src={game.coverImage} alt={game.title} className='game-cover' />
+                            ) : (
+                                <div className='game-cover no-cover'>No Cover</div>
+                            )}
 
-                                <div className='game-info'>
-                                    <h3 className='game-title'>{game.title}</h3>
-
-                                    <span className={`game-status status-${game.status}`}>{game.status}</span>
-
-                                    <p>Platform: {game.platform || 'Not set'}</p>
-                                    <p>Genre: {game.genre || 'Not set'}</p>
-                                    <p>Rating: {game.personalRating ? `${game.personalRating}/5` : 'Not rated'}</p>
-                                </div>
+                            <Link to={`/games/${game._id}`} className='game-title'>
+                                {game.title}
                             </Link>
+
+                            <p>Status: {game.status}</p>
+                            <p>Platform: {game.platform || 'Not set'}</p>
+                            <p>Genre: {game.genre || 'Not set'}</p>
+                            <p>Rating: {game.personalRating ? `${game.personalRating}/5` : 'Not rated'}</p>
                         </li>
                     ))}
                 </ul>
