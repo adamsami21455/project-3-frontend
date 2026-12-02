@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
 import { getAllGames } from '../../services/gameService'
+import './AllGames.css'
 
 function AllGames() {
     const [games, setGames] = useState([])
@@ -26,7 +27,7 @@ function AllGames() {
     }
 
     return (
-        <main>
+        <main className='games-page'>
             <h1>My Games</h1>
 
             <Link to='/games/new'>Add a Game</Link>
