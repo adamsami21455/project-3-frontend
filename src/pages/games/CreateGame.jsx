@@ -3,6 +3,7 @@ import { useNavigate } from "react-router"
 import { createGame } from "../../services/gameService"
 function CreateGame() {
     const navigate = useNavigate()
+    const [error, setError] = useState('')
     const [formData, setFormData] = useState({
         title: '',
         platform: 'PC',
@@ -31,7 +32,7 @@ function CreateGame() {
             })
             navigate('/games')
         } catch (err) {
-            console.log(err)
+            setError(err?.response?.data?.message || 'Could not add the game. Please try again.')
         }
 
     }
@@ -40,6 +41,8 @@ function CreateGame() {
 
         <div>
             <h1>Add a game</h1>
+
+            <p className="error">{error}</p>
 
             <form onSubmit={handleSubmit}>
 

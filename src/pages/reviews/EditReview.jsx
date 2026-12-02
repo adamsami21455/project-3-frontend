@@ -26,7 +26,6 @@ function EditReview() {
                 body: review.body
             })
         } catch (err) {
-            console.log(err)
             setError(err?.response?.data?.message)
         }
     }
@@ -54,7 +53,6 @@ function EditReview() {
 
             navigate(`/games/${gameId}`)
         } catch (err) {
-            console.log(err)
             setError(err?.response?.data?.message)
         }
     }
