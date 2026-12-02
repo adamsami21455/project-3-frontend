@@ -1,13 +1,11 @@
-// src/components/SignInForm/SignInForm.jsx
-
-import { useState, useContext } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { signIn } from '../../services/authService';
 import { useAuth } from '../../context/AuthContext';
 
 
-const SignInForm = ({}) => {
+const SignInForm = () => {
   const {setUser} = useAuth()
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -24,17 +22,12 @@ const SignInForm = ({}) => {
 
   async function handleSubmit(event){
     event.preventDefault();
-
-  }
-  async function handleSubmit(event){
-    event.preventDefault();
     try {
       const signedInUser = await signIn(formData);
 
       setUser(signedInUser);
       navigate('/');
     } catch (err) {
-      console.log(`Error: ${err}`)
       setError(err?.response?.data?.message);
     }
   };
@@ -45,7 +38,7 @@ const SignInForm = ({}) => {
       <p className='error'>{error}</p>
       <form autoComplete='off' onSubmit={handleSubmit}>
         <div>
-          <label htmlFor='email'>Username:</label>
+          <label htmlFor='username'>Username:</label>
           <input
             type='text'
             autoComplete='off'
